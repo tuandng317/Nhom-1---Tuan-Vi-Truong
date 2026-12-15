@@ -13,18 +13,14 @@ df = db.list_rows(table)
 st.dataframe(df, width="stretch", hide_index=True)
 st.caption(f"Tổng số dòng: {len(df)}")
 
-with st.expander("Sửa một dòng"):
-    if len(df) > 0:
-        key_col = df.columns[0]  # cột đầu = khóa
-        key = st.selectbox("Chọn dòng cần sửa", df[key_col].tolist(), key="edit_key")
-        row = df[df[key_col] == key].iloc[0]
-        with st.form("form_sua"):
-            data = {}
-            for col in df.columns[1:]:
-                data[col] = st.text_input(col, value=str(row[col]))
-            if st.form_submit_button("Lưu thay đổi"):
-                if show_error(db.update_row, table, key_col, key, data):
-                    st.rerun()
+with st.expander("Thêm một dòng"):
+    with st.form("them"):
+        values = {c: st.text_input(c) for c in df.columns}
+        if st.form_submit_button("Lưu"):
+            data = {k: (v if v != "" else None) for k, v in values.items()}
+            if show_error(db.insert_row, table, data) is not None:
+                st.success("Đã thêm")
+                st.rerun()
 
 with st.expander("Xóa một dòng"):
     key_col = df.columns[0]
@@ -32,6 +28,7 @@ with st.expander("Xóa một dòng"):
     if st.button("Xóa") and key:
         show_error(db.delete_row, table, key_col, key)
         st.rerun()
+
 with st.expander("Sửa một dòng"):
     if len(df) > 0:
         key_col = df.columns[0]  # cột đầu = khóa

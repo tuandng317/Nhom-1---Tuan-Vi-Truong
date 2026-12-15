@@ -1,6 +1,8 @@
 # Phần mềm MES giả định – ME6182
 
-Xưởng gia công trục bậc 5 công đoạn (T1 Cắt phôi, T2 Tiện CNC, T3 Phay CNC, T4 Nhiệt luyện, T5 Kiểm tra, đóng gói).
+Xưởng **gia công bích thép** 5 công đoạn (T1 Cắt phôi, T2 Tiện, T3 Khoan lỗ bu lông, T4 Mạ kẽm, T5 Kiểm tra, đóng gói).
+
+Dữ liệu nền lấy từ bộ **CD01 – Gia công bích thép** (3 sản phẩm SP-001…003, 8 đơn DH-2611-001…008). Chi tiết xem `docs/CD01_README.md`.
 
 ## Cài đặt và chạy
 
@@ -32,7 +34,7 @@ Vai trò "Quản trị hệ thống" có nút khởi tạo lại CSDL.
 | `services/` | Nghiệp vụ | M1–M7; không chứa giao diện |
 | `db/` | Truy cập dữ liệu | `schema.sql`, `database.py` |
 | `simulator/` | Mô phỏng trạm | Sinh sự kiện cho lệnh đã phát |
-| `data/csv/` | Dữ liệu nền | Thay bằng dữ liệu biến thể ngành của nhóm |
+| `data/csv/` | Dữ liệu nền | Bộ CD01 – Gia công bích thép (17 bảng) |
 | `tests/` | Kiểm thử | pytest; `tests/csv_mau/` là bộ dữ liệu mẫu cố định cho kiểm thử, không sửa |
 
 Quy tắc: trang giao diện chỉ đọc dữ liệu (câu SELECT qua `query_df`); mọi thao tác ghi đi qua `services/` (riêng trang Dữ liệu nền dùng `insert_row`, `update_row`, `delete_row`); mọi thay đổi trạng thái lệnh đi qua `services/planning.change_status`.
